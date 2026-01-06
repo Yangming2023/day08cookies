@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cookie Greeting</title>
+    <style>
+        /* Light CSS styling to make it look a bit nicer */
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        #greeting { font-size: 1.5em; margin-bottom: 20px; }
+        #nameForm { margin-top: 20px; }
+        input[name="username"] { padding: 5px; font-size: 1em; }
+        button { padding: 5px 10px; font-size: 1em; }
+    </style>
+</head>
+<body>
+    <div id="greeting">Welcome!</div>
+
+    <div id="nameForm">
+        <p>Please enter your name:</p>
+        <input type="text" id="nameInput" name="username" placeholder="Your name" />
+        <button id="saveName">Save Name</button>
+    </div>
+    <p id="vistCounter">This is the first time you've visted</p>
+
+
+    <script>
+
+        function getCookie(name) {
+            const cookies = document.cookie.split("; ");
+            for (let c of cookies) {
+                const [key, value] = c.split("=");
+                if (key === name) return value;
+            }
+            return null;
+        }
+
+        // check is cookie  already exits;
+        const savedName = getCookie('username');
+        const greetingDiv = document.getElementById('greeting');
+        const formDiv = document.getElementById('nameForm');
+        if (savedName) {
+            greetingDiv.textContent = "Welcome back, " + savedName + "!";
+            formDiv.style.display = 'none';
+        }
+
+        document.getElementById('saveName').addEventListener('click', () => {
+            const nameValue = document.getElementById('nameInput').value;
+            if (nameValue) {
+                const expiry = new Date();
+                expiry.setTime(expiry.getTime + 30 * 24 * 60 * 60 * 1000); // 30 days
+                document.cookie = "username=" + encodeURIComponent(nameValue) + ";" + " expires=" + expiry.toUTCString + "; path=/";
+                greetingDiv.textContent = "Hello, " + nameValue + "! Nice to meet you";
+                formDiv.style.display = 'none';
+            }
+        });
+
+        var cnt = getCookie('vistCounter');
+        const displayCounter = document.getElementById('vistCounter');
+        if (!cnt) {
+            cnt = 0;
+        }
+        cnt ++;
+        const expiry = new Date();
+        expiry.setTime(expiry.getTime + 30 * 24 * 60 * 60 * 1000); // 30 days
+        document.cookie = "vistCounter=" + encodeURIComponent(cnt) + ";" + " expires=" + expiry.toUTCString + "; path=/";
+        var suffix;
+        if (cnt % 10 == 1) {
+            suffix = "st";
+        } else if (cnt % 10 == 2) {
+            suffix = "nd";
+        } else if (cnt % 10 == 3) {
+            suffix = "rd";
+        } else {
+            suffix = "th";
+        }
+        displayCounter.textContent = "This is the " + cnt + suffix + " time you've visted this website";
+
+    </script>
+
+</body>
+</html>
+
